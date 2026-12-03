@@ -14,4 +14,4 @@ param pullIdentityName = 'id-waypoint-${name}'
 param environmentName = 'cae-waypoint-${name}'
 param containerAppName = 'ca-waypoint-${name}'
 param imageTag = readEnvironmentVariable('IMAGE_TAG')
-
+param containerAppsLocation = 'northeurope'
