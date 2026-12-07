@@ -1,5 +1,7 @@
 # Incident report
 
+### Sammanfattnin: 2 incidenter efter varandra.
+
 =====================================
 
 2026-11-04 kl 14.29
