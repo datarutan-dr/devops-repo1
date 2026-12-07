@@ -3,9 +3,13 @@
 =====================================
 
 2026-11-04 kl 14.29
+
 Projekt / repo: devops-repo1
+
 Fil: .github/workflows/infra-deploy-pipeline.yml
+
 Allvarlighetsgrad: Medel (Deploy-pipelinen blockerad)
+
 Ansvarig:  datarutan-dr
 
 ### Vad hände?
@@ -43,9 +47,13 @@ branches: [main]
 ========================================
 
 2026-11-04 kl 14.34
+
 Projekt / repo: devops-repo1
+
 Fil: .scripts/deploy-app-service.sh
+
 Allvarlighetsgrad: Medel (Deploy misslyckades, ingen ny kod kom ut)
+
 Ansvarig:  datarutan-dr
 
 
