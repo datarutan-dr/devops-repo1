@@ -1,6 +1,6 @@
 # Incident report
 
-### Sammanfattnin: 2 incidenter efter varandra.
+### Sammanfattning: 2 incidenter efter varandra.
 
 =====================================
 
