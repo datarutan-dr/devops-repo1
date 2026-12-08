@@ -19,6 +19,7 @@ Har denna version igång: "Actions" på GitHub
 Kör “Re-run all jobs” på Action workflow:
 “lagt till push i deploy-app-service-pipeline, tagit bort push i deplo…”  1.3.0
 Efter att den kört igenom och fått deploy grön så visar hemsidan version 1.3.0
+
 app-waypoint-fredrikr.azurewebsites.net/health
 {
   "status": "healthy",
