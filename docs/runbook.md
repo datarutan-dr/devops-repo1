@@ -45,13 +45,17 @@ app-waypoint-fredrikr.azurewebsites.net/health
 ## Loggar
 
 Azure-portalen: välj aktuell App Service och därefter "Log stream".
-.
-.
+
+
 12:44:39.720	Application	Info	app-waypoint-fredrikr GET / 200
+
 12:44:40.008	Application	Info	app-waypoint-fredrikr GET /favicon.ico 404
+
 12:44:53.191	Application	Info	app-waypoint-fredrikr GET /health 200
+
 12:47:04.062	Application	Info	app-waypoint-fredrikr GET / 200
-.
+
+
 
 
 ## Senast testad
