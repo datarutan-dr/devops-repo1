@@ -2,6 +2,7 @@
 
 ### Sammanfattning: 2 incidenter efter varandra.
 
+incidenter 1
 =====================================
 
 2026-11-04 kl 14.29
@@ -39,13 +40,7 @@ branches: [main]
 
 
 
-
-
-
-
-
-
-
+incidenter 2
 ========================================
 
 2026-11-04 kl 14.34
