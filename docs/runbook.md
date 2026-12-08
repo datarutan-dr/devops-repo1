@@ -13,29 +13,29 @@ Gå till "Actions" på GitHub, öppna den senaste lyckade körningen (innan den 
 
 “Actions” på GitHub
 
-Har denna version igång: "Actions" på GitHub
-“lagt till baka till 1.1.0 app.js “ 1.1.0
+Har denna version igång: "Actions" på GitHub\
+“lagt till baka till 1.1.0 app.js “ 1.1.0  \
 
-Kör “Re-run all jobs” på Action workflow:
-“lagt till push i deploy-app-service-pipeline, tagit bort push i deplo…”  1.3.0
-Efter att den kört igenom och fått deploy grön så visar hemsidan version 1.3.0
+Kör “Re-run all jobs” på Action workflow:  \
+“lagt till push i deploy-app-service-pipeline, tagit bort push i deplo…”  1.3.0  \
+Efter att den kört igenom och fått deploy grön så visar hemsidan version 1.3.0  \
 
-app-waypoint-fredrikr.azurewebsites.net/health
-{
-  "status": "healthy",
-  "version": "1.3.0",
-  "commit": "887c93a4fba3ebf52581829e95f4ca42e8ae2b29"
-}
+app-waypoint-fredrikr.azurewebsites.net/health  \
+{  \
+  "status": "healthy",  \
+  "version": "1.3.0",  \
+  "commit": "887c93a4fba3ebf52581829e95f4ca42e8ae2b29"  \
+}\
 
-Rullar tillbaka till workflow  via GitHub Actions “Re-run all jobs” på
-“lagt till baka till 1.1.0 app.js “ 1.1.0
-Då får hemsidanversion 1.1.0
-app-waypoint-fredrikr.azurewebsites.net/health
-{
-  "status": "healthy",
-  "version": "1.1.0",
-  "commit": "7a40e925e61b6eb7653d9d2ada0f9f5d85f3b9aa"
-}
+Rullar tillbaka till workflow  via GitHub Actions “Re-run all jobs” på  \
+“lagt till baka till 1.1.0 app.js “ 1.1.0  \
+Då får hemsidanversion 1.1.0  \
+app-waypoint-fredrikr.azurewebsites.net/health  \
+{  \
+  "status": "healthy",  \
+  "version": "1.1.0",  \
+  "commit": "7a40e925e61b6eb7653d9d2ada0f9f5d85f3b9aa"  \
+}\
 
 
 
@@ -48,14 +48,10 @@ app-waypoint-fredrikr.azurewebsites.net/health
 Azure-portalen: välj aktuell App Service och därefter "Log stream".
 
 
-12:44:39.720	Application	Info	app-waypoint-fredrikr GET / 200
-
-12:44:40.008	Application	Info	app-waypoint-fredrikr GET /favicon.ico 404
-
-12:44:53.191	Application	Info	app-waypoint-fredrikr GET /health 200
-
-12:47:04.062	Application	Info	app-waypoint-fredrikr GET / 200
-
+12:44:39.720	Application	Info	app-waypoint-fredrikr GET / 200\
+12:44:40.008	Application	Info	app-waypoint-fredrikr GET /favicon.ico 404\
+12:44:53.191	Application	Info	app-waypoint-fredrikr GET /health 200\
+12:47:04.062	Application	Info	app-waypoint-fredrikr GET / 200\
 
 
 
