@@ -1,172 +1,66 @@
-docs/runbook.md
-- Runbook
-- Deploy: (how a change gets to Azure, the commands, how you see it worked)
-- Roll back: (what you do when a deploy breaks the app)
-- Logs: (where they are, how to open them)
-- Last tested (date, and that it worked)
+# Runbook
+
+Waypoint, en tjänst för att förkorta länkar, körs i Azure App Service under namnet `app-waypoint-fredrikr`, i resursgruppen `FredrikRutqvist`.
+Adressen är https://app-waypoint-fredrikr.azurewebsites.net.
+
+## Driftsättning
+
+Pusha till `main`. Pipelinen bygger, testar och driftsätter. Driftsättningen har lyckats när körningen är grön under fliken "Actions" på GitHub och `/health` visar den nya versionen.
+
+## Återställning (Rollback)
+
+Gå till "Actions" på GitHub, öppna den senaste lyckade körningen (innan den felaktiga) och välj "Re-run all jobs". Återställningen har lyckats när `/health` visar den tidigare versionen.
+
+“Actions” på GitHub
+
+Har denna version igång: "Actions" på GitHub
+“lagt till baka till 1.1.0 app.js “ 1.1.0
+
+Kör “Re-run all jobs” på Action workflow:
+“lagt till push i deploy-app-service-pipeline, tagit bort push i deplo…”  1.3.0
+Efter att den kört igenom och fått deploy grön så visar hemsidan version 1.3.0
+app-waypoint-fredrikr.azurewebsites.net/health
+{
+  "status": "healthy",
+  "version": "1.3.0",
+  "commit": "887c93a4fba3ebf52581829e95f4ca42e8ae2b29"
+}
+
+Rullar tillbaka till workflow  via GitHub Actions “Re-run all jobs” på
+“lagt till baka till 1.1.0 app.js “ 1.1.0
+Då får hemsidanversion 1.1.0
+app-waypoint-fredrikr.azurewebsites.net/health
+{
+  "status": "healthy",
+  "version": "1.1.0",
+  "commit": "7a40e925e61b6eb7653d9d2ada0f9f5d85f3b9aa"
+}
 
 
 
-NAME=fredrikr
-RESOURCE_GROUP=FredrikRutqvist
-LOCATION=swedencentral
-PLAN_NAME=asp-waypoint-$NAME
-PLAN_SKU="${PLAN_SKU:-P0v3}"
-##B1
-APP_NAME=app-waypoint-$NAME
-RUNTIME="NODE:24-lts"
-IDENTITY_NAME=id-waypoint-pipeline-$NAME
-
-ECHO "===> 1. The plan and the web app, in $RESOURCE_GROUP"
-az appservice plan create \
-  --name "$PLAN_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --location "$LOCATION" \
-  --sku "$PLAN_SKU" \
-  --is-linux \
-  --query  provisioningState \
-  --output tsv
-
-  az webapp create \
-    --name "$APP_NAME" \
-    --resource-group "$RESOURCE_GROUP" \
-    --plan "$PLAN_NAME" \
-    --runtime "$RUNTIME" \
-    --query defaultHostName \
-    --output tsv
-
-export MSYS_NO_PATHCONV=1
-
-for ROLE_ID in $(az role assignment list \
-  --resource-group "$RESOURCE_GROUP" \
-  --query "[?principalType=='ServicePrincipal'].id" \
-  --output tsv | tr -d '\r'); do
-  az role assignment delete --ids "$ROLE_ID"
-done
-
-SUBJECT_PREFIX=$(gh api "repos/{owner}/{repo}/actions/oidc/customization/sub" --jq .sub_claim_prefix)
-
-az deployment group create \
-  --resource-group "$RESOURCE_GROUP" \
-  --template-file infra/identity.bicep \
-  --parameters identityName="$IDENTITY_NAME" subjectPrefix="$SUBJECT_PREFIX" \
-  --query properties.outputs.clientId.value \
-  --output tsv
-
-  gh secret list
-gh variable list
-
-====
-====
-
-START
-
-modul 5
-
-Skapa appen igen
-
-NAME=fredrikr
-RESOURCE_GROUP=$(az group list --query "[0].name" --output tsv)
-PLAN_NAME=asp-waypoint-$NAME
-PLAN_SKU=B1
-RUNTIME="NODE:24-lts"
-APP_NAME=app-waypoint-$NAME
-
-
-$ az appservice plan create \
-  --name "$PLAN_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --is-linux \
-  --sku "$PLAN_SKU" \
-  --query provisioningState \
-  --output tsv
-
-ut:
-Creating App Service Plan 'asp-waypoint-fredrikr' (Linux, SKU: B1).
-Succeeded
-
-
-Fredrik Rutqvist@DESKTOP-IH73OSA MINGW64 /c/devops/devops-repo1 (main)
-
-$ az webapp create \
-  --name "$APP_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --plan "$PLAN_NAME" \
-  --runtime "$RUNTIME" \
-  --query defaultHostName \
-  --output tsv
-
-Webapp 'app-waypoint-fredrikr' created. Deploy your code with: az webapp deploy
-Tip: run 'az webapp troubleshoot config --name app-waypoint-fredrikr --resource-group FredrikRutqvist --report' to validate app configuration and see recent runtime errors.
-Tip: run 'az webapp troubleshoot status --name app-waypoint-fredrikr --resource-group FredrikRutqvist' to see per-instance runtime status and recent startup summary.
-app-waypoint-fredrikr.azurewebsites.net
-
-
-az webapp config appsettings set \
-  --name "$APP_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --settings SCM_DO_BUILD_DURING_DEPLOYMENT=true \
-  --query "[].name" \
-  --output tsv
-
-ut: SCM_DO_BUILD_DURING_DEPLOYMENT
 
 
 
-====
-$ mkdir -p artifacts
-git archive \
-  --format=zip \
-  --output=artifacts/app.zip \
-  HEAD package.json package-lock.json src
 
-az webapp deploy \
-  --name "$APP_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --src-path artifacts/app.zip \
-  --type zip \
-  --query properties.status \
-  --output tsv
+## Loggar
 
-ut:
+Azure-portalen: välj aktuell App Service och därefter "Log stream".
+.
+.
+12:44:39.720	Application	Info	app-waypoint-fredrikr GET / 200
+12:44:40.008	Application	Info	app-waypoint-fredrikr GET /favicon.ico 404
+12:44:53.191	Application	Info	app-waypoint-fredrikr GET /health 200
+12:47:04.062	Application	Info	app-waypoint-fredrikr GET / 200
+.
 
 
-Note: 'az webapp deploy' does not run build automation (dependency installation, compilation, etc.) by default for Linux web apps. If your package is not pre-built, set the app setting SCM_DO_BUILD_DURING_DEPLOYMENT=true to enable builds during deployment.
-Initiating deployment
-Deploying from local path: artifacts/app.zip
-Warming up Kudu before deployment.
-Warmed up Kudu instance successfully.
-Polling the status of sync deployment. Start Time: 2026-12-07 11:53:16.790190+00:00 UTC
-Status: Build successful. Time: 1(s)
-Status: Site started successfully. Time: 16(s)
-Tip: run 'az webapp troubleshoot status --name app-waypoint-fredrikr --resource-group FredrikRutqvist' to see per-instance runtime status and recent startup summary.
-Deployment has completed successfully
-You can visit your app at: http://app-waypoint-fredrikr.azurewebsites.net
-RuntimeSuccessful
+## Senast testad
 
+2026-12-08: driftsatt enligt stegen ovan; det fungerade.
 
-======
-sätt variablerna
+## Dokumentation
 
-NAME=fredrikr
-RESOURCE_GROUP=$(az group list --query "[0].name" --output tsv)
-APP_NAME=app-waypoint-$NAME
-APP_URL="https://$(az webapp show \
-  --name "$APP_NAME" \
-  --resource-group "$RESOURCE_GROUP" \
-  --query defaultHostName \
-  --output tsv)"
-
-skriver inte ut något
-
-kontrollera
-./scripts/health-check.sh "$APP_URL/health"
-
-====
-
-kontroll inloggad:
-gh auth status
-
+Återställdes den 2026-12-08 genom att en tidigare körning startades om via "Actions". Därefter visade `/health` version 1.1.0.
 
 
 
