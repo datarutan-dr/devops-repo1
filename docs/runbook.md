@@ -53,6 +53,8 @@ Azure-portalen: välj aktuell App Service och därefter "Log stream".
 12:44:53.191	Application	Info	app-waypoint-fredrikr GET /health 200\
 12:47:04.062	Application	Info	app-waypoint-fredrikr GET / 200
 
+Ibland får man GET / 304 fet beror på att server eller webbläsare inte förstår \
+att filen har uppdaterats, eller att ett mellanlager (cach) håller kvar den gamla filen.
 
 
 ## Senast testad
