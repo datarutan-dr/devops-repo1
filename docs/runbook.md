@@ -3,11 +3,11 @@
 Waypoint, en tjänst för att förkorta länkar, körs i Azure App Service under namnet `app-waypoint-fredrikr`, i resursgruppen `FredrikRutqvist`.
 Adressen är https://app-waypoint-fredrikr.azurewebsites.net.
 
-## Driftsättning
+## Deploy
 
 Pusha till `main`. Pipelinen bygger, testar och driftsätter. Driftsättningen har lyckats när körningen är grön under fliken "Actions" på GitHub och `/health` visar den nya versionen.
 
-## Återställning (Rollback)
+## Rollback
 
 Gå till "Actions" på GitHub, öppna den senaste lyckade körningen (innan den felaktiga) och välj "Re-run all jobs". Återställningen har lyckats när `/health` visar den tidigare versionen.
 
@@ -43,10 +43,10 @@ app-waypoint-fredrikr.azurewebsites.net/health  \
 
 
 
-## Loggar
+## Logs
 
-Azure-portalen: välj aktuell App Service och därefter "Log stream".
-
+Azure-portalen: välj aktuell App i App Service \
+Scrolla ner till "Monitoring" och välj "Log stream"
 
 12:44:39.720	Application	Info	app-waypoint-fredrikr GET / 200\
 12:44:40.008	Application	Info	app-waypoint-fredrikr GET /favicon.ico 404\
@@ -57,13 +57,14 @@ Ibland får man GET / 304 fet beror på att server eller webbläsare inte först
 att filen har uppdaterats, eller att ett mellanlager (cach) håller kvar den gamla filen.
 
 
-## Senast testad
+## Last tested
 
-2026-12-08: driftsatt enligt stegen ovan; det fungerade.
+2026-12-08: Driftsatt enligt stegen ovan, det fungerade.
 
-## Dokumentation
+## Evidence
 
-Återställdes den 2026-12-08 genom att en tidigare körning startades om via "Actions". Därefter visade `/health` version 1.1.0.
+Återställdes den 2026-12-08 genom att en tidigare körning startades om via "Actions" "Re-run all jobs" .\
+Därefter visade `/health` version 1.1.0.
 
 
 
